@@ -179,12 +179,23 @@ Separate from the package version. When new native releases land:
 - `packages/*/android/build.gradle` — 11 refs to `ai.openobserve:o2-sdk-android-*:<ver>`
   (includes `benchmarks/android/app/build.gradle`)
 - `packages/*/*.podspec` — 10 refs to `OpenObserve*`, `'<ver>'`
+- `packages/core/openobserve_pods.rb` — `NATIVE_IOS_VERSION` must equal the podspec pins
+  (`ruby packages/core/__tests__/ruby/openobserve_pods_test.rb` checks it). CocoaPods Trunk is
+  read-only, so iOS natives are served from the `openobserve-sdk-ios` git tag and RN apps declare
+  them through this helper (see `packages/core/README.md`); there is no `pod trunk push` step.
 - `update-native-sdk-versions.sh` — greps `ai.openobserve:o2-sdk-android` to build
   `NATIVE_SDK_VERSIONS.md`; if the coordinate itself ever changes, update this too
 - `scripts/openobserve/rename-map.json` rules **13** (Android pin) and **14** (pod pin) —
   their `to:` values carry the target version, so a sync re-pins to whatever is written there
 
 Confirm every new pin resolves (§0) **before** publishing.
+For iOS the check is the git tag plus a real resolution, not Trunk:
+
+```bash
+git ls-remote --tags https://github.com/openobserve/openobserve-sdk-ios.git <ver>
+LANG=en_US.UTF-8 OPENOBSERVE_POD_RESOLUTION=1 OPENOBSERVE_POD_VERSION=<ver> \
+  ruby packages/core/__tests__/ruby/openobserve_pods_test.rb
+```
 
 ---
 

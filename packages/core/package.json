@@ -30,6 +30,7 @@
         "ios/O2SdkReactNative.xcodeproj/*.pbxproj",
         "jest",
         "OpenObserveSDKReactNative.podspec",
+        "openobserve_pods.rb",
         "openobserve-sourcemaps.gradle",
         "openobserve-configuration.gradle",
         "openobserve-configuration.schema.json"

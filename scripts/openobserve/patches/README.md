@@ -44,6 +44,10 @@ releasing, not an afterthought.
   `publish-alpha.sh`, `update-version.sh`, `update-native-sdk-versions.sh`, `RELEASING.md`.
 - **Native artifact pins**: `packages/*/android/build.gradle` (`ai.openobserve:o2-sdk-android-*`)
   and the `OpenObserve*.podspec` dependency versions.
+- **iOS native pods helper** (fork-authored): `packages/core/openobserve_pods.rb`, its test under
+  `packages/core/__tests__/ruby/`, the `require_relative` + warning in the core podspec, and the example
+  Podfiles. CocoaPods Trunk is read-only, so RN apps declare the iOS pods from a git tag. Its
+  `NATIVE_IOS_VERSION` must equal rename-map rule 14.
 - **Version state**: `lerna.json`, every `package.json` version + peer range,
   `packages/core/src/version.ts`, `SdkVersion.kt`, `SdkVersion.swift`.
 - **Docs**: `MIGRATION.md`, `NATIVE_SDK_VERSIONS.md`.

@@ -1,4 +1,5 @@
 require "json"
+require_relative "openobserve_pods"
 
 package = JSON.parse(File.read(File.join(__dir__, "package.json")))
 
@@ -15,6 +16,8 @@ Pod::Spec.new do |s|
 
 
   s.source_files = "ios/Sources/*.{h,m,mm,swift}"
+
+  OpenObserveNativePods.hint_on_failed_install
 
   s.dependency "React-Core"
 

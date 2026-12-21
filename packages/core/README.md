@@ -20,6 +20,21 @@ yarn add @openobserve/mobile-react-native
 
 Versions `1.0.0-rc5` and higher require you to have `compileSdkVersion = 31` in the Android application setup, which implies that you should use Build Tools version 31, Android Gradle Plugin version 7, and Gradle version 7 or higher. To modify the versions, change the values in the `buildscript.ext` block of your application's top-level `build.gradle` file. OpenObserve recommends using React Native version 0.67 or higher.
 
+### iOS: declare the OpenObserve native pods in your Podfile
+
+CocoaPods Trunk is read-only, so the OpenObserve iOS SDK pods (0.2.x) are not published there. They are served from the `0.2.1` git tag of `openobserve-sdk-ios`, and every pod must be declared because each one pins `OpenObserveInternal` exactly. This package ships a helper that does it. In `ios/Podfile`, add the `require_relative` near the top and the call inside your app target:
+
+```ruby
+require_relative '../node_modules/@openobserve/mobile-react-native/openobserve_pods'
+
+target 'YourApp' do
+  use_openobserve_native_pods
+  # ...use_react_native!, etc.
+end
+```
+
+Then run `cd ios && pod install`. `@openobserve/mobile-react-native-session-replay` is detected automatically (pass `session_replay: true` or `false` to force it), and tvOS targets pass `webview_tracking: false`. Without the helper, `pod install` fails with `None of your spec sources contain a spec satisfying the dependency: OpenObserveCore (= 0.2.1)`. Android needs no extra step (the natives come from Maven Central).
+
 ### Specify application details in UI
 
 1. In the [OpenObserve app][1], select **UX Monitoring > RUM Applications > New Application**.

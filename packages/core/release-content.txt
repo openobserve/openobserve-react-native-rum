@@ -899,6 +899,7 @@ package/lib/typescript/version.d.ts.map
 package/openobserve-configuration.gradle
 package/openobserve-configuration.schema.json
 package/openobserve-sourcemaps.gradle
+package/openobserve_pods.rb
 package/package.json
 package/scripts/copy-debug-id.js
 package/scripts/replace-react-require.js
