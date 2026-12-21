@@ -1433,66 +1433,6 @@ index ba3cc022..eaed1047 100644
                          }
                      ]
                  },
-diff --git b/packages/core/OpenObserveSDKReactNative.podspec a/packages/core/OpenObserveSDKReactNative.podspec
-index 9a530ddb..753b4f37 100644
---- b/packages/core/OpenObserveSDKReactNative.podspec
-+++ a/packages/core/OpenObserveSDKReactNative.podspec
-@@ -19,15 +19,15 @@ Pod::Spec.new do |s|
-   s.dependency "React-Core"
- 
-   # /!\ Remember to keep the versions in sync with OpenObserveSDKReactNativeSessionReplay.podspec
--  s.dependency 'OpenObserveCore', '0.1.0-alpha.5'
--  s.dependency 'OpenObserveLogs', '0.1.0-alpha.5'
--  s.dependency 'OpenObserveTrace', '0.1.0-alpha.5'
--  s.dependency 'OpenObserveRUM', '0.1.0-alpha.5'
--  s.dependency 'OpenObserveCrashReporting', '0.1.0-alpha.5'
--  s.dependency 'OpenObserveFlags', '0.1.0-alpha.5'
-+  s.dependency 'OpenObserveCore', '0.1.0'
-+  s.dependency 'OpenObserveLogs', '0.1.0'
-+  s.dependency 'OpenObserveTrace', '0.1.0'
-+  s.dependency 'OpenObserveRUM', '0.1.0'
-+  s.dependency 'OpenObserveCrashReporting', '0.1.0'
-+  s.dependency 'OpenObserveFlags', '0.1.0'
- 
-   # OpenObserveWebViewTracking is not available for tvOS
--  s.ios.dependency 'OpenObserveWebViewTracking', '0.1.0-alpha.5'
-+  s.ios.dependency 'OpenObserveWebViewTracking', '0.1.0'
- 
-   s.test_spec 'Tests' do |test_spec|
-     test_spec.source_files = 'ios/Tests/**/*.{swift,json}'
-diff --git b/packages/core/android/build.gradle a/packages/core/android/build.gradle
-index d8e44c94..3890301e 100644
---- b/packages/core/android/build.gradle
-+++ a/packages/core/android/build.gradle
-@@ -200,7 +200,7 @@ dependencies {
-  // This breaks builds if the React Native target is below 0.76.0. as it relies on Gradle 8.5.0.
-  // To avoid this, we enforce 1.0.0-beta01 on RN < 0.76.0
-  if (reactNativeMinorVersion < 76) {
--      implementation("ai.openobserve:o2-sdk-android-rum:0.1.0-alpha5") {
-+      implementation("ai.openobserve:o2-sdk-android-rum:0.1.0") {
-           exclude group: "androidx.metrics", module: "metrics-performance"
-       }
-       implementation "androidx.metrics:metrics-performance:1.0.0-beta01"
-@@ -220,13 +220,13 @@ dependencies {
-           }
-       }
-   } else {
--      implementation "ai.openobserve:o2-sdk-android-rum:0.1.0-alpha5"
-+      implementation "ai.openobserve:o2-sdk-android-rum:0.1.0"
-   }
--  implementation "ai.openobserve:o2-sdk-android-logs:0.1.0-alpha5"
--  implementation "ai.openobserve:o2-sdk-android-trace:0.1.0-alpha5"
--  implementation "ai.openobserve:o2-sdk-android-webview:0.1.0-alpha5"
--  implementation "ai.openobserve:o2-sdk-android-ndk:0.1.0-alpha5"
--  implementation "ai.openobserve:o2-sdk-android-flags:0.1.0-alpha5"
-+  implementation "ai.openobserve:o2-sdk-android-logs:0.1.0"
-+  implementation "ai.openobserve:o2-sdk-android-trace:0.1.0"
-+  implementation "ai.openobserve:o2-sdk-android-webview:0.1.0"
-+  implementation "ai.openobserve:o2-sdk-android-ndk:0.1.0"
-+  implementation "ai.openobserve:o2-sdk-android-flags:0.1.0"
-   implementation "com.google.code.gson:gson:2.11.0"
-   testImplementation "org.junit.platform:junit-platform-launcher:1.6.2"
-   testImplementation "org.junit.jupiter:junit-jupiter-api:5.6.2"
 diff --git b/packages/core/android/src/main/kotlin/com/openobserve/reactnative/O2SdkConfigurationExt.kt a/packages/core/android/src/main/kotlin/com/openobserve/reactnative/O2SdkConfigurationExt.kt
 index 59c01866..c05729ab 100644
 --- b/packages/core/android/src/main/kotlin/com/openobserve/reactnative/O2SdkConfigurationExt.kt
@@ -4211,19 +4151,6 @@ index 5ac74e97..9f1f46e9 100644
  package/lib/typescript/core/src/sdk/UserInfoSingleton/UserInfoSingleton.d.ts
  package/lib/typescript/core/src/sdk/UserInfoSingleton/UserInfoSingleton.d.ts.map
  package/lib/typescript/core/src/sdk/UserInfoSingleton/types.d.ts
-diff --git b/packages/react-native-session-replay/OpenObserveSDKReactNativeSessionReplay.podspec a/packages/react-native-session-replay/OpenObserveSDKReactNativeSessionReplay.podspec
-index 96e6f42a..d619c441 100644
---- b/packages/react-native-session-replay/OpenObserveSDKReactNativeSessionReplay.podspec
-+++ a/packages/react-native-session-replay/OpenObserveSDKReactNativeSessionReplay.podspec
-@@ -22,7 +22,7 @@ Pod::Spec.new do |s|
-   s.dependency "React-Core"
- 
-   # /!\ Remember to keep the version in sync with OpenObserveSDKReactNative.podspec
--  s.dependency 'OpenObserveSessionReplay', '0.1.0-alpha.5'
-+  s.dependency 'OpenObserveSessionReplay', '0.1.0'
-   s.dependency 'OpenObserveSDKReactNative'
- 
-   s.test_spec 'Tests' do |test_spec|
 diff --git b/packages/react-native-session-replay/README.md a/packages/react-native-session-replay/README.md
 index c6afa121..567ab06b 100644
 --- b/packages/react-native-session-replay/README.md
@@ -4271,18 +4198,14 @@ index c6afa121..567ab06b 100644
  
  By default, Session Replay starts recording automatically. However, if you prefer to manually start recording at a specific point in your application, you can use the optional `startRecordingImmediately` parameter as shown below, and later call `SessionReplay.startRecording()`. You can also use `SessionReplay.stopRecording()` to stop the recording anytime.
 diff --git b/packages/react-native-session-replay/android/build.gradle a/packages/react-native-session-replay/android/build.gradle
-index 8f4dbaba..723c30bb 100644
+index 87f44bbb..17997684 100644
 --- b/packages/react-native-session-replay/android/build.gradle
 +++ a/packages/react-native-session-replay/android/build.gradle
-@@ -216,9 +216,9 @@ dependencies {
-     api "com.facebook.react:react-android:$reactNativeVersion"
-   }
+@@ -218,7 +218,7 @@ dependencies {
    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
--  implementation "ai.openobserve:o2-sdk-android-session-replay:0.1.0-alpha5"
--  implementation "ai.openobserve:o2-sdk-android-internal:0.1.0-alpha5"
+   implementation "ai.openobserve:o2-sdk-android-session-replay:0.2.1"
+   implementation "ai.openobserve:o2-sdk-android-internal:0.2.1"
 -  implementation project(path: ':datadog_mobile-react-native')
-+  implementation "ai.openobserve:o2-sdk-android-session-replay:0.1.0"
-+  implementation "ai.openobserve:o2-sdk-android-internal:0.1.0"
 +  implementation project(path: ':openobserve_mobile-react-native')
  
    testImplementation "org.junit.platform:junit-platform-launcher:1.6.2"
@@ -4695,31 +4618,12 @@ index 695b1453..082c1528 100644
 +        });
      });
  });
-diff --git b/packages/react-native-webview/OpenObserveSDKReactNativeWebView.podspec a/packages/react-native-webview/OpenObserveSDKReactNativeWebView.podspec
-index 9c722d5d..e2d52262 100644
---- b/packages/react-native-webview/OpenObserveSDKReactNativeWebView.podspec
-+++ a/packages/react-native-webview/OpenObserveSDKReactNativeWebView.podspec
-@@ -23,8 +23,8 @@ Pod::Spec.new do |s|
-   end
- 
-   # /!\ Remember to keep the version in sync with OpenObserveSDKReactNative.podspec
--  s.dependency 'OpenObserveWebViewTracking', '0.1.0-alpha.5'
--  s.dependency 'OpenObserveInternal', '0.1.0-alpha.5'
-+  s.dependency 'OpenObserveWebViewTracking', '0.1.0'
-+  s.dependency 'OpenObserveInternal', '0.1.0'
-   s.dependency 'OpenObserveSDKReactNative'
- 
-   s.test_spec 'Tests' do |test_spec|
 diff --git b/packages/react-native-webview/android/build.gradle a/packages/react-native-webview/android/build.gradle
-index 8514565f..34984161 100644
+index e09dc178..c2c1772a 100644
 --- b/packages/react-native-webview/android/build.gradle
 +++ a/packages/react-native-webview/android/build.gradle
-@@ -196,10 +196,10 @@ dependencies {
-     implementation "com.facebook.react:react-android:$reactNativeVersion"
-   }
- 
--  implementation "ai.openobserve:o2-sdk-android-webview:0.1.0-alpha5"
-+  implementation "ai.openobserve:o2-sdk-android-webview:0.1.0"
+@@ -199,7 +199,7 @@ dependencies {
+   implementation "ai.openobserve:o2-sdk-android-webview:0.2.1"
    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
  
 -  implementation project(path: ':datadog_mobile-react-native')
