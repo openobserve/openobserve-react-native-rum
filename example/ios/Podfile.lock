@@ -9,41 +9,41 @@ PODS:
     - hermes-engine/Pre-built (= 0.76.9)
   - hermes-engine/Pre-built (0.76.9)
   - HMSegmentedControl (1.5.6)
-  - KSCrash/Core (2.5.0)
-  - KSCrash/Filters (2.5.0):
+  - KSCrash/Core (2.5.1)
+  - KSCrash/Filters (2.5.1):
     - KSCrash/Recording
     - KSCrash/RecordingCore
     - KSCrash/ReportingCore
-  - KSCrash/Recording (2.5.0):
+  - KSCrash/Recording (2.5.1):
     - KSCrash/RecordingCore
-  - KSCrash/RecordingCore (2.5.0):
+  - KSCrash/RecordingCore (2.5.1):
     - KSCrash/Core
-  - KSCrash/ReportingCore (2.5.0):
+  - KSCrash/ReportingCore (2.5.1):
     - KSCrash/Core
-  - OpenObserveCore (0.1.0):
-    - OpenObserveInternal (= 0.1.0)
-  - OpenObserveCrashReporting (0.1.0):
-    - KSCrash/Filters (= 2.5.0)
-    - KSCrash/Recording (= 2.5.0)
-    - OpenObserveInternal (= 0.1.0)
-  - OpenObserveFlags (0.1.0):
-    - OpenObserveInternal (= 0.1.0)
-  - OpenObserveInternal (0.1.0)
-  - OpenObserveLogs (0.1.0):
-    - OpenObserveInternal (= 0.1.0)
-  - OpenObserveRUM (0.1.0):
-    - OpenObserveInternal (= 0.1.0)
-  - OpenObserveSDKReactNative (0.1.0-alpha.8):
+  - OpenObserveCore (0.2.1):
+    - OpenObserveInternal (= 0.2.1)
+  - OpenObserveCrashReporting (0.2.1):
+    - KSCrash/Filters (~> 2.5.0)
+    - KSCrash/Recording (~> 2.5.0)
+    - OpenObserveInternal (= 0.2.1)
+  - OpenObserveFlags (0.2.1):
+    - OpenObserveInternal (= 0.2.1)
+  - OpenObserveInternal (0.2.1)
+  - OpenObserveLogs (0.2.1):
+    - OpenObserveInternal (= 0.2.1)
+  - OpenObserveRUM (0.2.1):
+    - OpenObserveInternal (= 0.2.1)
+  - OpenObserveSDKReactNative (0.2.0):
     - DoubleConversion
     - glog
     - hermes-engine
-    - OpenObserveCore (= 0.1.0)
-    - OpenObserveCrashReporting (= 0.1.0)
-    - OpenObserveFlags (= 0.1.0)
-    - OpenObserveLogs (= 0.1.0)
-    - OpenObserveRUM (= 0.1.0)
-    - OpenObserveTrace (= 0.1.0)
-    - OpenObserveWebViewTracking (= 0.1.0)
+    - OpenObserveCore (= 0.2.1)
+    - OpenObserveCrashReporting (= 0.2.1)
+    - OpenObserveFlags (= 0.2.1)
+    - OpenObserveLogs (= 0.2.1)
+    - OpenObserveRUM (= 0.2.1)
+    - OpenObserveTrace (= 0.2.1)
+    - OpenObserveWebViewTracking (= 0.2.1)
     - RCT-Folly (= 2024.10.14.00)
     - RCTRequired
     - RCTTypeSafety
@@ -61,17 +61,17 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - OpenObserveSDKReactNative/Tests (0.1.0-alpha.8):
+  - OpenObserveSDKReactNative/Tests (0.2.0):
     - DoubleConversion
     - glog
     - hermes-engine
-    - OpenObserveCore (= 0.1.0)
-    - OpenObserveCrashReporting (= 0.1.0)
-    - OpenObserveFlags (= 0.1.0)
-    - OpenObserveLogs (= 0.1.0)
-    - OpenObserveRUM (= 0.1.0)
-    - OpenObserveTrace (= 0.1.0)
-    - OpenObserveWebViewTracking (= 0.1.0)
+    - OpenObserveCore (= 0.2.1)
+    - OpenObserveCrashReporting (= 0.2.1)
+    - OpenObserveFlags (= 0.2.1)
+    - OpenObserveLogs (= 0.2.1)
+    - OpenObserveRUM (= 0.2.1)
+    - OpenObserveTrace (= 0.2.1)
+    - OpenObserveWebViewTracking (= 0.2.1)
     - RCT-Folly (= 2024.10.14.00)
     - RCTRequired
     - RCTTypeSafety
@@ -89,12 +89,12 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - OpenObserveSDKReactNativeSessionReplay (0.1.0-alpha.8):
+  - OpenObserveSDKReactNativeSessionReplay (0.2.0):
     - DoubleConversion
     - glog
     - hermes-engine
     - OpenObserveSDKReactNative
-    - OpenObserveSessionReplay (= 0.1.0)
+    - OpenObserveSessionReplay (= 0.2.1)
     - RCT-Folly (= 2024.10.14.00)
     - RCTRequired
     - RCTTypeSafety
@@ -112,12 +112,12 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - OpenObserveSDKReactNativeSessionReplay/Tests (0.1.0-alpha.8):
+  - OpenObserveSDKReactNativeSessionReplay/Tests (0.2.0):
     - DoubleConversion
     - glog
     - hermes-engine
     - OpenObserveSDKReactNative
-    - OpenObserveSessionReplay (= 0.1.0)
+    - OpenObserveSessionReplay (= 0.2.1)
     - RCT-Folly (= 2024.10.14.00)
     - RCTRequired
     - RCTTypeSafety
@@ -136,13 +136,13 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - OpenObserveSDKReactNativeWebView (0.1.0-alpha.8):
+  - OpenObserveSDKReactNativeWebView (0.2.0):
     - DoubleConversion
     - glog
     - hermes-engine
-    - OpenObserveInternal (= 0.1.0)
+    - OpenObserveInternal (= 0.2.1)
     - OpenObserveSDKReactNative
-    - OpenObserveWebViewTracking (= 0.1.0)
+    - OpenObserveWebViewTracking (= 0.2.1)
     - RCT-Folly (= 2024.10.14.00)
     - RCTRequired
     - RCTTypeSafety
@@ -160,13 +160,13 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - OpenObserveSDKReactNativeWebView/Tests (0.1.0-alpha.8):
+  - OpenObserveSDKReactNativeWebView/Tests (0.2.0):
     - DoubleConversion
     - glog
     - hermes-engine
-    - OpenObserveInternal (= 0.1.0)
+    - OpenObserveInternal (= 0.2.1)
     - OpenObserveSDKReactNative
-    - OpenObserveWebViewTracking (= 0.1.0)
+    - OpenObserveWebViewTracking (= 0.2.1)
     - RCT-Folly (= 2024.10.14.00)
     - RCTRequired
     - RCTTypeSafety
@@ -186,14 +186,14 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - OpenObserveSessionReplay (0.1.0):
-    - OpenObserveInternal (= 0.1.0)
-  - OpenObserveTrace (0.1.0):
-    - OpenObserveInternal (= 0.1.0)
-    - OpenTelemetry-Swift-Api (~> 2.3.0)
-  - OpenObserveWebViewTracking (0.1.0):
-    - OpenObserveInternal (= 0.1.0)
-  - OpenTelemetry-Swift-Api (2.3.0)
+  - OpenObserveSessionReplay (0.2.1):
+    - OpenObserveInternal (= 0.2.1)
+  - OpenObserveTrace (0.2.1):
+    - OpenObserveInternal (= 0.2.1)
+    - OpenTelemetry-Swift-Api (< 2.6, >= 2.3.0)
+  - OpenObserveWebViewTracking (0.2.1):
+    - OpenObserveInternal (= 0.2.1)
+  - OpenTelemetry-Swift-Api (2.5.1)
   - RCT-Folly (2024.10.14.00):
     - boost
     - DoubleConversion
@@ -1993,12 +1993,21 @@ DEPENDENCIES:
   - fmt (from `../node_modules/react-native/third-party-podspecs/fmt.podspec`)
   - glog (from `../node_modules/react-native/third-party-podspecs/glog.podspec`)
   - hermes-engine (from `../node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec`)
+  - OpenObserveCore (from `https://github.com/openobserve/openobserve-sdk-ios.git`, tag `0.2.1`)
+  - OpenObserveCrashReporting (from `https://github.com/openobserve/openobserve-sdk-ios.git`, tag `0.2.1`)
+  - OpenObserveFlags (from `https://github.com/openobserve/openobserve-sdk-ios.git`, tag `0.2.1`)
+  - OpenObserveInternal (from `https://github.com/openobserve/openobserve-sdk-ios.git`, tag `0.2.1`)
+  - OpenObserveLogs (from `https://github.com/openobserve/openobserve-sdk-ios.git`, tag `0.2.1`)
+  - OpenObserveRUM (from `https://github.com/openobserve/openobserve-sdk-ios.git`, tag `0.2.1`)
   - OpenObserveSDKReactNative (from `../../packages/core/OpenObserveSDKReactNative.podspec`)
   - OpenObserveSDKReactNative/Tests (from `../../packages/core/OpenObserveSDKReactNative.podspec`)
   - OpenObserveSDKReactNativeSessionReplay (from `../../packages/react-native-session-replay/OpenObserveSDKReactNativeSessionReplay.podspec`)
   - OpenObserveSDKReactNativeSessionReplay/Tests (from `../../packages/react-native-session-replay/OpenObserveSDKReactNativeSessionReplay.podspec`)
   - OpenObserveSDKReactNativeWebView (from `../../packages/react-native-webview/OpenObserveSDKReactNativeWebView.podspec`)
   - OpenObserveSDKReactNativeWebView/Tests (from `../../packages/react-native-webview/OpenObserveSDKReactNativeWebView.podspec`)
+  - OpenObserveSessionReplay (from `https://github.com/openobserve/openobserve-sdk-ios.git`, tag `0.2.1`)
+  - OpenObserveTrace (from `https://github.com/openobserve/openobserve-sdk-ios.git`, tag `0.2.1`)
+  - OpenObserveWebViewTracking (from `https://github.com/openobserve/openobserve-sdk-ios.git`, tag `0.2.1`)
   - RCT-Folly (from `../node_modules/react-native/third-party-podspecs/RCT-Folly.podspec`)
   - RCT-Folly/Fabric (from `../node_modules/react-native/third-party-podspecs/RCT-Folly.podspec`)
   - RCTDeprecation (from `../node_modules/react-native/ReactApple/Libraries/RCTFoundation/RCTDeprecation`)
@@ -2070,15 +2079,6 @@ SPEC REPOS:
   https://github.com/CocoaPods/Specs.git:
     - HMSegmentedControl
     - KSCrash
-    - OpenObserveCore
-    - OpenObserveCrashReporting
-    - OpenObserveFlags
-    - OpenObserveInternal
-    - OpenObserveLogs
-    - OpenObserveRUM
-    - OpenObserveSessionReplay
-    - OpenObserveTrace
-    - OpenObserveWebViewTracking
     - OpenTelemetry-Swift-Api
     - React-Codegen
     - SocketRocket
@@ -2099,12 +2099,39 @@ EXTERNAL SOURCES:
   hermes-engine:
     :podspec: "../node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec"
     :tag: hermes-2024-11-12-RNv0.76.2-5b4aa20c719830dcf5684832b89a6edb95ac3d64
+  OpenObserveCore:
+    :git: https://github.com/openobserve/openobserve-sdk-ios.git
+    :tag: 0.2.1
+  OpenObserveCrashReporting:
+    :git: https://github.com/openobserve/openobserve-sdk-ios.git
+    :tag: 0.2.1
+  OpenObserveFlags:
+    :git: https://github.com/openobserve/openobserve-sdk-ios.git
+    :tag: 0.2.1
+  OpenObserveInternal:
+    :git: https://github.com/openobserve/openobserve-sdk-ios.git
+    :tag: 0.2.1
+  OpenObserveLogs:
+    :git: https://github.com/openobserve/openobserve-sdk-ios.git
+    :tag: 0.2.1
+  OpenObserveRUM:
+    :git: https://github.com/openobserve/openobserve-sdk-ios.git
+    :tag: 0.2.1
   OpenObserveSDKReactNative:
     :path: "../../packages/core/OpenObserveSDKReactNative.podspec"
   OpenObserveSDKReactNativeSessionReplay:
     :path: "../../packages/react-native-session-replay/OpenObserveSDKReactNativeSessionReplay.podspec"
   OpenObserveSDKReactNativeWebView:
     :path: "../../packages/react-native-webview/OpenObserveSDKReactNativeWebView.podspec"
+  OpenObserveSessionReplay:
+    :git: https://github.com/openobserve/openobserve-sdk-ios.git
+    :tag: 0.2.1
+  OpenObserveTrace:
+    :git: https://github.com/openobserve/openobserve-sdk-ios.git
+    :tag: 0.2.1
+  OpenObserveWebViewTracking:
+    :git: https://github.com/openobserve/openobserve-sdk-ios.git
+    :tag: 0.2.1
   RCT-Folly:
     :podspec: "../node_modules/react-native/third-party-podspecs/RCT-Folly.podspec"
   RCTDeprecation:
@@ -2234,6 +2261,35 @@ EXTERNAL SOURCES:
   Yoga:
     :path: "../node_modules/react-native/ReactCommon/yoga"
 
+CHECKOUT OPTIONS:
+  OpenObserveCore:
+    :git: https://github.com/openobserve/openobserve-sdk-ios.git
+    :tag: 0.2.1
+  OpenObserveCrashReporting:
+    :git: https://github.com/openobserve/openobserve-sdk-ios.git
+    :tag: 0.2.1
+  OpenObserveFlags:
+    :git: https://github.com/openobserve/openobserve-sdk-ios.git
+    :tag: 0.2.1
+  OpenObserveInternal:
+    :git: https://github.com/openobserve/openobserve-sdk-ios.git
+    :tag: 0.2.1
+  OpenObserveLogs:
+    :git: https://github.com/openobserve/openobserve-sdk-ios.git
+    :tag: 0.2.1
+  OpenObserveRUM:
+    :git: https://github.com/openobserve/openobserve-sdk-ios.git
+    :tag: 0.2.1
+  OpenObserveSessionReplay:
+    :git: https://github.com/openobserve/openobserve-sdk-ios.git
+    :tag: 0.2.1
+  OpenObserveTrace:
+    :git: https://github.com/openobserve/openobserve-sdk-ios.git
+    :tag: 0.2.1
+  OpenObserveWebViewTracking:
+    :git: https://github.com/openobserve/openobserve-sdk-ios.git
+    :tag: 0.2.1
+
 SPEC CHECKSUMS:
   boost: 1dca942403ed9342f98334bf4c3621f011aa7946
   DoubleConversion: f16ae600a246532c4020132d54af21d0ddb2a385
@@ -2243,20 +2299,20 @@ SPEC CHECKSUMS:
   glog: 08b301085f15bcbb6ff8632a8ebaf239aae04e6a
   hermes-engine: 9e868dc7be781364296d6ee2f56d0c1a9ef0bb11
   HMSegmentedControl: 34c1f54d822d8308e7b24f5d901ec674dfa31352
-  KSCrash: 80e1e24eaefbe5134934ae11ca8d7746586bc2ed
-  OpenObserveCore: 7f0bec2d398b2331a99c4ef5aca4f3b1c323877e
-  OpenObserveCrashReporting: eceea42b4f6200e80dddd9d564db5723800229ec
-  OpenObserveFlags: c43948db0db80ba603b79f0fd6bac52a3424c3e9
-  OpenObserveInternal: acea595df12eaf3f0f12c0adae897996e14ddace
-  OpenObserveLogs: 8429fbe2da22e23440b2ea3c7bdcc45e5964471c
-  OpenObserveRUM: afd9978cf063774b836df64ff221179488ac236a
-  OpenObserveSDKReactNative: be27467b5cbe7ec149b58136dd93a7b38d2ea9b5
-  OpenObserveSDKReactNativeSessionReplay: 9d3148b010363bb003a6cf4c8ff625165f5a942d
-  OpenObserveSDKReactNativeWebView: e8bf2a858d59b0965df9ca98db7837ca6c7549fe
-  OpenObserveSessionReplay: 23d7de49ce048640c7ebc25985ca5803f09880f7
-  OpenObserveTrace: 4546a69405ed595f99f653b2c59cd5739a0b4547
-  OpenObserveWebViewTracking: 03ad2b3362dea454274a6b234b0c87fdd3e47d9c
-  OpenTelemetry-Swift-Api: 3d77582ab6837a63b65bf7d2eacc57d8f2595edd
+  KSCrash: 8c4464fd5da7de520f2ce4a00fdf63f169a80f18
+  OpenObserveCore: 528baccbccd38f4639ed08fc33daee14bfad196b
+  OpenObserveCrashReporting: c61aa81bfdc376e3b7a0f7529b057d70cadcb5e3
+  OpenObserveFlags: be6e73df8ecbb2d83342cb5281a07b81016932ed
+  OpenObserveInternal: f551547c87769ecc0648fc3ae1109a7773e1dc76
+  OpenObserveLogs: 7991ff8112a20ac656c7ab5fd87989f40473a57a
+  OpenObserveRUM: d594fa2066c605180ac63f88826b41ef67aea002
+  OpenObserveSDKReactNative: 41ee1e842f44e3183ac8b4d18adcc0e6b49e0bb5
+  OpenObserveSDKReactNativeSessionReplay: d8e2384450398e2bb681e43d429dd8d12b85ed4b
+  OpenObserveSDKReactNativeWebView: 31be4712dde40558d88f942a5e9cef6aeca55574
+  OpenObserveSessionReplay: 77c4a08d373518dea2dac4f8409028d44f766f25
+  OpenObserveTrace: 908331456002065cf4589cbeac0e652baa736909
+  OpenObserveWebViewTracking: d2df0b63cad72b430826a21e8b42e16bc074acdd
+  OpenTelemetry-Swift-Api: 3be9043f6288eb4ac3cbe7548b5bd45fb4ed5849
   RCT-Folly: ea9d9256ba7f9322ef911169a9f696e5857b9e17
   RCTDeprecation: ebe712bb05077934b16c6bf25228bdec34b64f83
   RCTRequired: ca91e5dd26b64f577b528044c962baf171c6b716
@@ -2324,6 +2380,6 @@ SPEC CHECKSUMS:
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
   Yoga: feb4910aba9742cfedc059e2b2902e22ffe9954a
 
-PODFILE CHECKSUM: 9d468a2de45611246d1a11baf1bdd246f7532b1f
+PODFILE CHECKSUM: eae6ee8331db99fbfac95702bf4b30ae4bab8d62
 
 COCOAPODS: 1.17.0
