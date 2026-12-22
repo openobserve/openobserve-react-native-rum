@@ -1,9 +1,8 @@
 # Unless otherwise stated in the LICENSE file, this file is licensed under the Apache License,
 # Version 2.0. Copyright 2026-Present OpenObserve, Inc.
 
-# Run: ruby packages/core/__tests__/ruby/openobserve_pods_test.rb
-# Add OPENOBSERVE_POD_RESOLUTION=1 (needs network + CocoaPods) to run `pod install` against the
-# real git tag; OPENOBSERVE_POD_VERSION picks the tag (default: the helper's NATIVE_IOS_VERSION).
+# OPENOBSERVE_POD_RESOLUTION=1 adds a real `pod install` (network + CocoaPods) against the git tag
+# OPENOBSERVE_POD_VERSION (default: the helper's NATIVE_IOS_VERSION).
 require 'fileutils'
 require 'minitest/autorun'
 require 'open3'
@@ -92,6 +91,7 @@ class OpenObservePodsTest < Minitest::Test
       out, status = pod_install(dir)
       assert status.success?, out
       installed = out.scan(/Installing (OpenObserve\w+) \(#{Regexp.escape(version)}\)/).flatten.sort
+      installed.reject! { |name| name.start_with?('OpenObserveSDKReactNative') } # same version string as the package
       assert_equal OpenObserveNativePods.pod_names(session_replay: true).sort, installed, out
     end
   end

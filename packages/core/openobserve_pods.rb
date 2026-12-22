@@ -55,13 +55,8 @@ module OpenObserveNativePods
   end
 end
 
-# Call once inside the app target of the Podfile, after use_react_native!:
-#
-#   require_relative '../node_modules/@openobserve/mobile-react-native/openobserve_pods'
-#   use_openobserve_native_pods
-#
-# session_replay: nil detects @openobserve/mobile-react-native-session-replay; true/false forces it.
-# webview_tracking: false is for tvOS targets (OpenObserveWebViewTracking is iOS only).
+# session_replay: nil detects the sibling session-replay package; true/false forces it.
+# webview_tracking: false is for tvOS targets, where OpenObserveWebViewTracking does not exist.
 def use_openobserve_native_pods(version: OpenObserveNativePods::NATIVE_IOS_VERSION,
                                 session_replay: nil, webview_tracking: true)
   $openobserve_native_pods_declared = true
