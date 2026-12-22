@@ -4,6 +4,20 @@
 
 See the [dedicated troubleshooting guide](./docs/troubleshooting_no_data.md).
 
+### `pod install` fails with `None of your spec sources contain a spec satisfying the dependency: OpenObserveCore (= 0.2.1)`
+
+The OpenObserve iOS pods 0.2.x are not on CocoaPods Trunk (read-only); they are served from a git tag. Add the helper shipped in `@openobserve/mobile-react-native` to your Podfile and run `pod install` again:
+
+```ruby
+require_relative '../node_modules/@openobserve/mobile-react-native/openobserve_pods'
+
+target 'YourApp' do
+  use_openobserve_native_pods
+end
+```
+
+The helper declares every OpenObserve pod (`OpenObserveInternal`, `Core`, `Logs`, `Trace`, `RUM`, `CrashReporting`, `Flags`, `WebViewTracking` and, when installed, `SessionReplay`) from `https://github.com/openobserve/openobserve-sdk-ios.git` at the tag matching the version the React Native podspecs pin. Declaring only some of them fails, because each pod pins `OpenObserveInternal` exactly.
+
 ### `Undefined symbols: Swift`
 
 Original issue: https://github.com/openobserve/openobserve-react-native-rum/issues/41

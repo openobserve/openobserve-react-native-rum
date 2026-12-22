@@ -9,7 +9,7 @@ fresh upstream sync reproduces the fork exactly.
 **Anything that is not a string rename and is not listed in `keep-ours.txt` must be in a
 patch here, or the next sync silently deletes it.** That is the whole contract.
 
-## 0001-openobserve-intake-paths.patch (82 files)
+## 0001-openobserve-intake-paths.patch (90 files)
 
 The filename is historical: this patch started as the intake-path change and has since
 grown to carry the fork's entire functional delta. Treat it as "everything the codemod
@@ -44,6 +44,10 @@ releasing, not an afterthought.
   `publish-alpha.sh`, `update-version.sh`, `update-native-sdk-versions.sh`, `RELEASING.md`.
 - **Native artifact pins**: `packages/*/android/build.gradle` (`ai.openobserve:o2-sdk-android-*`)
   and the `OpenObserve*.podspec` dependency versions.
+- **iOS native pods helper** (fork-authored): `packages/core/openobserve_pods.rb`, its test under
+  `packages/core/__tests__/ruby/`, the `require_relative` + warning in the core podspec, and the example
+  and benchmarks Podfiles. CocoaPods Trunk is read-only, so RN apps declare the iOS pods from a git tag. Its
+  `NATIVE_IOS_VERSION` must equal rename-map rule 14.
 - **Version state**: `lerna.json`, every `package.json` version + peer range,
   `packages/core/src/version.ts`, `SdkVersion.kt`, `SdkVersion.swift`.
 - **Docs**: `MIGRATION.md`, `NATIVE_SDK_VERSIONS.md`.
@@ -79,4 +83,4 @@ every release. Regenerate it as part of cutting a release, after the version bum
 5. Verify: `git apply --check`, then `git apply --3way`, then confirm
    `git diff --name-only openobserve -- . ':!scripts/openobserve'` prints **nothing**.
 
-Last regenerated: 0.1.2 (upstream base 7abbd15c), verified zero drift.
+Last regenerated: 0.2.0 (upstream base 7abbd15c), verified zero drift.

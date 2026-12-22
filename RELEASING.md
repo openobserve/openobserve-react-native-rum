@@ -25,7 +25,7 @@ Confirm the native versions you are pinning are **actually live** before touchin
 
 ```bash
 # Android — pom AND aar must both return 200
-V=0.1.0-alpha4
+V=0.2.1
 for m in core internal rum logs trace webview ndk flags session-replay; do
   for ext in pom aar; do
     curl -s -o /dev/null -w "%{http_code} o2-sdk-android-$m.$ext\n" \
@@ -33,19 +33,13 @@ for m in core internal rum logs trace webview ndk flags session-replay; do
   done
 done
 
-# iOS — all 10 pods
-for p in OpenObserveInternal OpenObserveCore OpenObserveLogs OpenObserveTrace OpenObserveRUM \
-         OpenObserveCrashReporting OpenObserveSessionReplay OpenObserveWebViewTracking \
-         OpenObserveFlags OpenObserveProfiling; do
-  curl -s "https://trunk.cocoapods.org/api/v1/pods/$p" | grep -q '"name":"0.1.0-alpha.4"' \
-    && echo "OK   $p" || echo "MISSING $p"
-  sleep 0.4
-done
+# iOS — CocoaPods Trunk is read-only, the pods are served from a git tag (see §4)
+git ls-remote --tags https://github.com/openobserve/openobserve-sdk-ios.git 0.2.1
 ```
 
-`pod trunk push` prints `🎉 Congrats` **once per pod, not once per run**, and its exit code
-has been observed as success on a partial publish. Trust the API query above, never the
-publish log.
+For the 0.1.x pods that did go to Trunk, `pod trunk push` printed `🎉 Congrats` **once per
+pod, not once per run**, and its exit code succeeded on a partial publish. Trust a registry
+query, never a publish log.
 
 ---
 
@@ -106,6 +100,7 @@ see §5. Do not hand-edit patches (§5 explains why that fails).
 
 - **`peerDependencies`: `">=0.1.0-alpha.3"`** (6 packages). A compatibility *floor*, not the
   current version. Raising it needlessly breaks consumers. It reads oddly but is correct.
+  Exception: `react-native-webview` and `react-native-session-replay` pin native pods and artifacts, so their floor moves with the native pin (`>=0.2.0`).
 - **Native pins** — `packages/*/android/build.gradle` (`ai.openobserve:o2-sdk-android-*`)
   and `packages/*/*.podspec` (`OpenObserve*`). These track the native SDK releases on their
   own cadence; bump them only when pinning a new native release (§4).
@@ -179,12 +174,23 @@ Separate from the package version. When new native releases land:
 - `packages/*/android/build.gradle` — 11 refs to `ai.openobserve:o2-sdk-android-*:<ver>`
   (includes `benchmarks/android/app/build.gradle`)
 - `packages/*/*.podspec` — 10 refs to `OpenObserve*`, `'<ver>'`
+- `packages/core/openobserve_pods.rb` — `NATIVE_IOS_VERSION` must equal the podspec pins
+  (run `ruby packages/core/__tests__/ruby/openobserve_pods_test.rb` before a release; no CI runs it). CocoaPods Trunk is
+  read-only, so iOS natives are served from the `openobserve-sdk-ios` git tag and RN apps declare
+  them through this helper (see `packages/core/README.md`); there is no `pod trunk push` step.
 - `update-native-sdk-versions.sh` — greps `ai.openobserve:o2-sdk-android` to build
   `NATIVE_SDK_VERSIONS.md`; if the coordinate itself ever changes, update this too
 - `scripts/openobserve/rename-map.json` rules **13** (Android pin) and **14** (pod pin) —
   their `to:` values carry the target version, so a sync re-pins to whatever is written there
 
 Confirm every new pin resolves (§0) **before** publishing.
+For iOS the check is the git tag plus a real resolution, not Trunk:
+
+```bash
+git ls-remote --tags https://github.com/openobserve/openobserve-sdk-ios.git <ver>
+LANG=en_US.UTF-8 OPENOBSERVE_POD_RESOLUTION=1 OPENOBSERVE_POD_VERSION=<ver> \
+  ruby packages/core/__tests__/ruby/openobserve_pods_test.rb
+```
 
 ---
 

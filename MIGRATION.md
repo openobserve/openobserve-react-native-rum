@@ -2,6 +2,31 @@
 
 This document outlines breaking changes and migration steps between major versions of the project.
 
+## Migration from 0.1.x to 0.2.0
+
+**iOS apps must change their Podfile.** CocoaPods Trunk is read-only, so the 0.2.x iOS pods
+exist only as the `0.2.1` git tag of `openobserve-sdk-ios`. Add the helper shipped in
+`@openobserve/mobile-react-native` inside the app target (see `packages/core/README.md`):
+
+```ruby
+require_relative '../node_modules/@openobserve/mobile-react-native/openobserve_pods'
+
+target 'YourApp' do
+  use_openobserve_native_pods
+end
+```
+
+Without it `pod install` fails to resolve `OpenObserveCore (= 0.2.1)`. Android needs no change.
+
+Notes:
+
+- 0.1.x pinned native SDK 0.1.0; 0.2.0 pins 0.2.1 on both platforms. The 0.2 natives rename
+  Objective-C names, Android ContentProvider authorities and the storage directory, so batches
+  an app had not uploaded before the upgrade are not sent.
+- Upgrade all `@openobserve/mobile-*` packages together. Only their development dependencies on
+  `@openobserve/mobile-react-native` moved (to `^0.2.0`); the peer ranges stay `>=0.1.1`, except
+  the two packages that pin native SDKs (webview and session-replay), which are `>=0.2.0`.
+
 ## Migration from 0.1.0 to 0.1.1
 
 **This release renames every exported `Oo*` symbol to `O2*`.** The `Oo` prefix

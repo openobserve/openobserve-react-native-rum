@@ -1,6 +1,6 @@
 {
     "name": "@openobserve/mobile-react-native",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "description": "A client-side React Native module to interact with OpenObserve",
     "keywords": [
         "openobserve",
@@ -30,6 +30,7 @@
         "ios/O2SdkReactNative.xcodeproj/*.pbxproj",
         "jest",
         "OpenObserveSDKReactNative.podspec",
+        "openobserve_pods.rb",
         "openobserve-sourcemaps.gradle",
         "openobserve-configuration.gradle",
         "openobserve-configuration.schema.json"

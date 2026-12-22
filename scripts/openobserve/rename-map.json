@@ -83,13 +83,13 @@
     },
     {
       "regex": "(ai\\.openobserve:o2-sdk-android-[a-z0-9-]+):[0-9][0-9A-Za-z.-]*",
-      "to": "$1:0.1.0-alpha5",
-      "why": "RE-PIN (STEP 4): the coordinate rule renames com.datadoghq:dd-sdk-android-* -> ai.openobserve:o2-sdk-android-* but leaves UPSTREAM's version, and ai.openobserve:o2-sdk-android-rum:3.10.0 does not exist (we publish 0.1.0-alpha2). Matches ANY version deliberately: pinning upstream's exact 3.10.0 would silently stop matching the day upstream bumps, leaving a coordinate that resolves to nothing. Update the target when the natives are re-released. UN-GATED and re-pointed to 0.1.0-alpha4. Matches ANY version deliberately: pinning upstream's exact version would silently stop matching the day upstream bumps, leaving a coordinate that resolves to nothing."
+      "to": "$1:0.2.1",
+      "why": "RE-PIN (STEP 4): the coordinate rule renames com.datadoghq:dd-sdk-android-* -> ai.openobserve:o2-sdk-android-* but leaves UPSTREAM's version, and ai.openobserve:o2-sdk-android-rum:3.10.0 does not exist (we publish 0.1.0-alpha2). Matches ANY version deliberately: pinning upstream's exact 3.10.0 would silently stop matching the day upstream bumps, leaving a coordinate that resolves to nothing. Update the target when the natives are re-released. Re-pointed to 0.2.1 (issue #18347). Keep in step with the iOS pin (rule 14)."
     },
     {
       "regex": "(dependency '(?:OpenObserve[A-Za-z]+)', ')[0-9][0-9A-Za-z.-]*(')",
-      "to": "$10.1.0-alpha.5$2",
-      "why": "RE-PIN (STEP 4): same for the CocoaPods deps — the Datadog* -> OpenObserve* rule leaves upstream's 3.11.0, but we publish 0.1.0-alpha.2 (note the dot before the number; the Android format has none). Matches any version for the same reason."
+      "to": "$10.2.1$2",
+      "why": "RE-PIN (STEP 4): same for the CocoaPods deps — the Datadog* -> OpenObserve* rule leaves upstream's 3.11.0, but we ship 0.2.1 (issue #18347; iOS is served by git tag, not Trunk). Matches any version for the same reason. Must equal NATIVE_IOS_VERSION in packages/core/openobserve_pods.rb."
     },
     {
       "literal": "x-datadog-tracked-by",

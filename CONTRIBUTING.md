@@ -132,12 +132,19 @@ Now you can proceed to `/ios`:
 2. make the changes below in `Podfile` and run `pod install`
 
 ```
+require_relative '../node_modules/@openobserve/mobile-react-native/openobserve_pods'
+
 platform :ios, '12.0'
 use_frameworks!
 
+target 'SomeAppName' do
+  use_openobserve_native_pods
+end
+
 # and disable Flipper related lines
 ```
-**NOTE:** You do **NOT** need to add `O2SdkReactNative` here manually, `pod install` should find and install it automatically
+**NOTE:** You do **NOT** need to add `O2SdkReactNative` here manually, `pod install` should find and install it automatically.
+`use_openobserve_native_pods` declares the OpenObserve iOS pods, which are not on CocoaPods Trunk (see `packages/core/README.md`).
 
 Now you can go back to your `App.js/tsx` and use `@openobserve/mobile-react-native` from there
 Example code:

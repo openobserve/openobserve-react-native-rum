@@ -1,4 +1,5 @@
 require "json"
+require_relative "openobserve_pods"
 
 package = JSON.parse(File.read(File.join(__dir__, "package.json")))
 
@@ -16,18 +17,20 @@ Pod::Spec.new do |s|
 
   s.source_files = "ios/Sources/*.{h,m,mm,swift}"
 
+  OpenObserveNativePods.hint_on_failed_install
+
   s.dependency "React-Core"
 
   # /!\ Remember to keep the versions in sync with OpenObserveSDKReactNativeSessionReplay.podspec
-  s.dependency 'OpenObserveCore', '0.1.0'
-  s.dependency 'OpenObserveLogs', '0.1.0'
-  s.dependency 'OpenObserveTrace', '0.1.0'
-  s.dependency 'OpenObserveRUM', '0.1.0'
-  s.dependency 'OpenObserveCrashReporting', '0.1.0'
-  s.dependency 'OpenObserveFlags', '0.1.0'
+  s.dependency 'OpenObserveCore', '0.2.1'
+  s.dependency 'OpenObserveLogs', '0.2.1'
+  s.dependency 'OpenObserveTrace', '0.2.1'
+  s.dependency 'OpenObserveRUM', '0.2.1'
+  s.dependency 'OpenObserveCrashReporting', '0.2.1'
+  s.dependency 'OpenObserveFlags', '0.2.1'
 
   # OpenObserveWebViewTracking is not available for tvOS
-  s.ios.dependency 'OpenObserveWebViewTracking', '0.1.0'
+  s.ios.dependency 'OpenObserveWebViewTracking', '0.2.1'
 
   s.test_spec 'Tests' do |test_spec|
     test_spec.source_files = 'ios/Tests/**/*.{swift,json}'
