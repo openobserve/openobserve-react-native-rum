@@ -23,8 +23,9 @@ Notes:
 - 0.1.x pinned native SDK 0.1.0; 0.2.0 pins 0.2.1 on both platforms. The 0.2 natives rename
   Objective-C names, Android ContentProvider authorities and the storage directory, so batches
   an app had not uploaded before the upgrade are not sent.
-- Upgrade all `@openobserve/mobile-*` packages together; their ranges on
-  `@openobserve/mobile-react-native` move to `^0.2.0`.
+- Upgrade all `@openobserve/mobile-*` packages together. Only their development dependencies on
+  `@openobserve/mobile-react-native` moved (to `^0.2.0`); the peer ranges stay `>=0.1.1`, except
+  the two packages that pin native SDKs (webview and session-replay), which are `>=0.2.0`.
 
 ## Migration from 0.1.0 to 0.1.1
 

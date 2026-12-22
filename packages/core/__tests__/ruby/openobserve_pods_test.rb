@@ -83,6 +83,19 @@ class OpenObservePodsTest < Minitest::Test
     assert_includes names, 'OpenObserveSessionReplay' # packages/react-native-session-replay exists in this monorepo
   end
 
+  def test_session_replay_is_detected_in_the_npm_layout
+    Dir.mktmpdir('openobserve-npm-layout') do |dir|
+      scope = File.join(dir, 'node_modules', '@openobserve')
+      core = File.join(scope, 'mobile-react-native')
+      FileUtils.mkdir_p(core)
+      FileUtils.cp(HELPER, core)
+      refute detects_session_replay?(core), 'no session-replay package installed'
+      FileUtils.mkdir_p(File.join(scope, 'mobile-react-native-session-replay'))
+      File.write(File.join(scope, 'mobile-react-native-session-replay', 'package.json'), '{}')
+      assert detects_session_replay?(core)
+    end
+  end
+
   def test_pods_resolve_from_the_git_tag
     skip 'set OPENOBSERVE_POD_RESOLUTION=1 to run pod install' unless ENV['OPENOBSERVE_POD_RESOLUTION'] == '1'
     version = ENV['OPENOBSERVE_POD_VERSION'] || OpenObserveNativePods::NATIVE_IOS_VERSION
@@ -107,6 +120,14 @@ class OpenObservePodsTest < Minitest::Test
   end
 
   private
+
+  # Runs a copy of the helper in its own process, since it locates siblings relative to its own file.
+  def detects_session_replay?(core_dir)
+    out, status = Open3.capture2e('ruby', '-e', 'require ARGV[0]; print OpenObserveNativePods.session_replay_installed?',
+                                  File.join(core_dir, 'openobserve_pods.rb'))
+    assert status.success?, out
+    out == 'true'
+  end
 
   # Copies the three podspecs with their pins rewritten to `version` and React-Core removed, so
   # CocoaPods resolves the whole closure without a React Native checkout.

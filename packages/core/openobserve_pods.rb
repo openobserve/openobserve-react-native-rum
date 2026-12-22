@@ -40,7 +40,7 @@ module OpenObserveNativePods
     at_exit do
       failed = $!.is_a?(SystemExit) && !$!.success?
       next if $openobserve_native_pods_declared || !failed
-      warn "\n[!] OpenObserveSDKReactNative pins OpenObserve iOS pods #{NATIVE_IOS_VERSION}, which are not on CocoaPods Trunk.\n" \
+      warn "\n[!] If the error above says OpenObserve pods cannot be found at version #{NATIVE_IOS_VERSION}, they are not on CocoaPods Trunk.\n" \
            "    Add `require_relative '../node_modules/@openobserve/mobile-react-native/openobserve_pods'` and\n" \
            "    `use_openobserve_native_pods` to your Podfile (ignore this if your own spec source hosts them)."
     end

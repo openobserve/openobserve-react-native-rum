@@ -4420,6 +4420,7 @@ __metadata:
     chokidar: ^4.0.3
     react-native-builder-bob: 0.26.0
   peerDependencies:
+    "@openobserve/mobile-react-native": ">=0.2.0"
     react: ">=16.13.1"
     react-native: ">=0.63.4 <1.0"
   languageName: unknown

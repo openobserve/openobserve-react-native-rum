@@ -100,7 +100,7 @@ see §5. Do not hand-edit patches (§5 explains why that fails).
 
 - **`peerDependencies`: `">=0.1.0-alpha.3"`** (6 packages). A compatibility *floor*, not the
   current version. Raising it needlessly breaks consumers. It reads oddly but is correct.
-  Exception: `react-native-webview` pins native pods and artifacts, so its floor moves with the native pin (`>=0.2.0`).
+  Exception: `react-native-webview` and `react-native-session-replay` pin native pods and artifacts, so their floor moves with the native pin (`>=0.2.0`).
 - **Native pins** — `packages/*/android/build.gradle` (`ai.openobserve:o2-sdk-android-*`)
   and `packages/*/*.podspec` (`OpenObserve*`). These track the native SDK releases on their
   own cadence; bump them only when pinning a new native release (§4).
@@ -175,7 +175,7 @@ Separate from the package version. When new native releases land:
   (includes `benchmarks/android/app/build.gradle`)
 - `packages/*/*.podspec` — 10 refs to `OpenObserve*`, `'<ver>'`
 - `packages/core/openobserve_pods.rb` — `NATIVE_IOS_VERSION` must equal the podspec pins
-  (`ruby packages/core/__tests__/ruby/openobserve_pods_test.rb` checks it). CocoaPods Trunk is
+  (run `ruby packages/core/__tests__/ruby/openobserve_pods_test.rb` before a release; no CI runs it). CocoaPods Trunk is
   read-only, so iOS natives are served from the `openobserve-sdk-ios` git tag and RN apps declare
   them through this helper (see `packages/core/README.md`); there is no `pod trunk push` step.
 - `update-native-sdk-versions.sh` — greps `ai.openobserve:o2-sdk-android` to build
