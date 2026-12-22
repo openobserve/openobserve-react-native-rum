@@ -24,10 +24,10 @@ index d0089ea5..3ee25503 100644
  Now you can go back to your `App.js/tsx` and use `@openobserve/mobile-react-native` from there
  Example code:
 diff --git b/MIGRATION.md a/MIGRATION.md
-index 2926b919..46148beb 100644
+index 2926b919..c93e4b83 100644
 --- b/MIGRATION.md
 +++ a/MIGRATION.md
-@@ -2,6 +2,74 @@
+@@ -2,6 +2,75 @@
  
  This document outlines breaking changes and migration steps between major versions of the project.
  
@@ -52,8 +52,9 @@ index 2926b919..46148beb 100644
 +- 0.1.x pinned native SDK 0.1.0; 0.2.0 pins 0.2.1 on both platforms. The 0.2 natives rename
 +  Objective-C names, Android ContentProvider authorities and the storage directory, so batches
 +  an app had not uploaded before the upgrade are not sent.
-+- Upgrade all `@openobserve/mobile-*` packages together; their ranges on
-+  `@openobserve/mobile-react-native` move to `^0.2.0`.
++- Upgrade all `@openobserve/mobile-*` packages together. Only their development dependencies on
++  `@openobserve/mobile-react-native` moved (to `^0.2.0`); the peer ranges stay `>=0.1.1`, except
++  the two packages that pin native SDKs (webview and session-replay), which are `>=0.2.0`.
 +
 +## Migration from 0.1.0 to 0.1.1
 +
@@ -120,7 +121,7 @@ index b5665caa..177685ce 100644
  | 3.5.1 | 3.11.0 | 3.10.0 |
 diff --git b/RELEASING.md a/RELEASING.md
 new file mode 100644
-index 00000000..96f461ac
+index 00000000..60711b5f
 --- /dev/null
 +++ a/RELEASING.md
 @@ -0,0 +1,242 @@
@@ -226,7 +227,7 @@ index 00000000..96f461ac
 +
 +- **`peerDependencies`: `">=0.1.0-alpha.3"`** (6 packages). A compatibility *floor*, not the
 +  current version. Raising it needlessly breaks consumers. It reads oddly but is correct.
-+  Exception: `react-native-webview` pins native pods and artifacts, so its floor moves with the native pin (`>=0.2.0`).
++  Exception: `react-native-webview` and `react-native-session-replay` pin native pods and artifacts, so their floor moves with the native pin (`>=0.2.0`).
 +- **Native pins** — `packages/*/android/build.gradle` (`ai.openobserve:o2-sdk-android-*`)
 +  and `packages/*/*.podspec` (`OpenObserve*`). These track the native SDK releases on their
 +  own cadence; bump them only when pinning a new native release (§4).
@@ -301,7 +302,7 @@ index 00000000..96f461ac
 +  (includes `benchmarks/android/app/build.gradle`)
 +- `packages/*/*.podspec` — 10 refs to `OpenObserve*`, `'<ver>'`
 +- `packages/core/openobserve_pods.rb` — `NATIVE_IOS_VERSION` must equal the podspec pins
-+  (`ruby packages/core/__tests__/ruby/openobserve_pods_test.rb` checks it). CocoaPods Trunk is
++  (run `ruby packages/core/__tests__/ruby/openobserve_pods_test.rb` before a release; no CI runs it). CocoaPods Trunk is
 +  read-only, so iOS natives are served from the `openobserve-sdk-ios` git tag and RN apps declare
 +  them through this helper (see `packages/core/README.md`); there is no `pod trunk push` step.
 +- `update-native-sdk-versions.sh` — greps `ai.openobserve:o2-sdk-android` to build
@@ -1630,10 +1631,10 @@ index f1a14d23..2bfefab1 100644
  1. In the [OpenObserve app][1], select **UX Monitoring > RUM Applications > New Application**.
 diff --git b/packages/core/__tests__/ruby/openobserve_pods_test.rb a/packages/core/__tests__/ruby/openobserve_pods_test.rb
 new file mode 100644
-index 00000000..febc965d
+index 00000000..aa4786a8
 --- /dev/null
 +++ a/packages/core/__tests__/ruby/openobserve_pods_test.rb
-@@ -0,0 +1,136 @@
+@@ -0,0 +1,157 @@
 +# Unless otherwise stated in the LICENSE file, this file is licensed under the Apache License,
 +# Version 2.0. Copyright 2026-Present OpenObserve, Inc.
 +
@@ -1719,6 +1720,19 @@ index 00000000..febc965d
 +    assert_includes names, 'OpenObserveSessionReplay' # packages/react-native-session-replay exists in this monorepo
 +  end
 +
++  def test_session_replay_is_detected_in_the_npm_layout
++    Dir.mktmpdir('openobserve-npm-layout') do |dir|
++      scope = File.join(dir, 'node_modules', '@openobserve')
++      core = File.join(scope, 'mobile-react-native')
++      FileUtils.mkdir_p(core)
++      FileUtils.cp(HELPER, core)
++      refute detects_session_replay?(core), 'no session-replay package installed'
++      FileUtils.mkdir_p(File.join(scope, 'mobile-react-native-session-replay'))
++      File.write(File.join(scope, 'mobile-react-native-session-replay', 'package.json'), '{}')
++      assert detects_session_replay?(core)
++    end
++  end
++
 +  def test_pods_resolve_from_the_git_tag
 +    skip 'set OPENOBSERVE_POD_RESOLUTION=1 to run pod install' unless ENV['OPENOBSERVE_POD_RESOLUTION'] == '1'
 +    version = ENV['OPENOBSERVE_POD_VERSION'] || OpenObserveNativePods::NATIVE_IOS_VERSION
@@ -1743,6 +1757,14 @@ index 00000000..febc965d
 +  end
 +
 +  private
++
++  # Runs a copy of the helper in its own process, since it locates siblings relative to its own file.
++  def detects_session_replay?(core_dir)
++    out, status = Open3.capture2e('ruby', '-e', 'require ARGV[0]; print OpenObserveNativePods.session_replay_installed?',
++                                  File.join(core_dir, 'openobserve_pods.rb'))
++    assert status.success?, out
++    out == 'true'
++  end
 +
 +  # Copies the three podspecs with their pins rewritten to `version` and React-Core removed, so
 +  # CocoaPods resolves the whole closure without a React Native checkout.
@@ -1995,7 +2017,7 @@ index 4bf34edd..b4b56e06 100644
                                          "TRACECONTEXT"
 diff --git b/packages/core/openobserve_pods.rb a/packages/core/openobserve_pods.rb
 new file mode 100644
-index 00000000..c756466a
+index 00000000..0bd9891a
 --- /dev/null
 +++ a/packages/core/openobserve_pods.rb
 @@ -0,0 +1,66 @@
@@ -2041,7 +2063,7 @@ index 00000000..c756466a
 +    at_exit do
 +      failed = $!.is_a?(SystemExit) && !$!.success?
 +      next if $openobserve_native_pods_declared || !failed
-+      warn "\n[!] OpenObserveSDKReactNative pins OpenObserve iOS pods #{NATIVE_IOS_VERSION}, which are not on CocoaPods Trunk.\n" \
++      warn "\n[!] If the error above says OpenObserve pods cannot be found at version #{NATIVE_IOS_VERSION}, they are not on CocoaPods Trunk.\n" \
 +           "    Add `require_relative '../node_modules/@openobserve/mobile-react-native/openobserve_pods'` and\n" \
 +           "    `use_openobserve_native_pods` to your Podfile (ignore this if your own spec source hosts them)."
 +    end
@@ -4723,7 +4745,7 @@ index d6764ad3..c0fad441 100644
              touchPrivacyLevel: touchPrivacy,
              textAndInputPrivacyLevel: textAndInputPrivacy,
 diff --git b/packages/react-native-session-replay/package.json a/packages/react-native-session-replay/package.json
-index 0c39ab20..5aea4344 100644
+index 0c39ab20..647e8f62 100644
 --- b/packages/react-native-session-replay/package.json
 +++ a/packages/react-native-session-replay/package.json
 @@ -1,14 +1,14 @@
@@ -4744,6 +4766,14 @@ index 0c39ab20..5aea4344 100644
      "homepage": "https://github.com/openobserve/openobserve-react-native-rum#readme",
      "repository": "https://github.com/openobserve/openobserve-react-native-rum",
      "bugs": {
+@@ -48,6 +48,7 @@
+         "postinstall": "node scripts/set-ios-rn-version.js"
+     },
+     "peerDependencies": {
++        "@openobserve/mobile-react-native": ">=0.2.0",
+         "react": ">=16.13.1",
+         "react-native": ">=0.63.4 <1.0"
+     },
 diff --git b/packages/react-native-session-replay/release-content.txt a/packages/react-native-session-replay/release-content.txt
 index b6b5912e..01a797aa 100644
 --- b/packages/react-native-session-replay/release-content.txt
@@ -5893,7 +5923,7 @@ index 578f2659..afb44ec4 100755
  # Update NATIVE_SDK_VERSIONS.md
  ./update-native-sdk-versions.sh
 diff --git b/yarn.lock a/yarn.lock
-index de7a4bb7..b06e1f53 100644
+index de7a4bb7..596ba89f 100644
 --- b/yarn.lock
 +++ a/yarn.lock
 @@ -2729,169 +2729,6 @@ __metadata:
@@ -6088,7 +6118,7 @@ index de7a4bb7..b06e1f53 100644
  "@datadog/sketches-js@npm:^2.1.1":
    version: 2.1.1
    resolution: "@datadog/sketches-js@npm:2.1.1"
-@@ -4488,6 +4310,184 @@ __metadata:
+@@ -4488,6 +4310,185 @@ __metadata:
    languageName: node
    linkType: hard
  
@@ -6202,6 +6232,7 @@ index de7a4bb7..b06e1f53 100644
 +    chokidar: ^4.0.3
 +    react-native-builder-bob: 0.26.0
 +  peerDependencies:
++    "@openobserve/mobile-react-native": ">=0.2.0"
 +    react: ">=16.13.1"
 +    react-native: ">=0.63.4 <1.0"
 +  languageName: unknown
@@ -6273,7 +6304,7 @@ index de7a4bb7..b06e1f53 100644
  "@opentelemetry/api@npm:>=1.0.0 <1.9.0":
    version: 1.8.0
    resolution: "@opentelemetry/api@npm:1.8.0"
-@@ -6663,16 +6663,28 @@ __metadata:
+@@ -6663,16 +6664,28 @@ __metadata:
    languageName: node
    linkType: hard
  
@@ -6306,7 +6337,7 @@ index de7a4bb7..b06e1f53 100644
      "@react-native-community/cli": 15.0.1
      "@react-native-community/cli-platform-android": 15.0.1
      "@react-native-community/cli-platform-ios": 15.0.1
-@@ -6693,18 +6705,6 @@ __metadata:
+@@ -6693,18 +6706,6 @@ __metadata:
    languageName: unknown
    linkType: soft
  
@@ -6325,7 +6356,7 @@ index de7a4bb7..b06e1f53 100644
  "abbrev@npm:^3.0.0":
    version: 3.0.1
    resolution: "abbrev@npm:3.0.1"
-@@ -7462,10 +7462,10 @@ __metadata:
+@@ -7462,10 +7463,10 @@ __metadata:
      "@babel/preset-env": 7.25.3
      "@babel/runtime": ^7.26.10
      "@datadog/datadog-ci": 5.11.0
@@ -6340,7 +6371,7 @@ index de7a4bb7..b06e1f53 100644
      "@react-native-community/cli": 15.0.1
      "@react-native-community/cli-platform-android": 15.0.1
      "@react-native-community/cli-platform-ios": 15.0.1
-@@ -8718,95 +8718,6 @@ __metadata:
+@@ -8718,95 +8719,6 @@ __metadata:
    languageName: node
    linkType: hard
  
@@ -6436,7 +6467,7 @@ index de7a4bb7..b06e1f53 100644
  "dd-trace@npm:^5.28.0":
    version: 5.56.0
    resolution: "dd-trace@npm:5.56.0"
-@@ -15191,6 +15102,95 @@ __metadata:
+@@ -15191,6 +15103,95 @@ __metadata:
    languageName: node
    linkType: hard
  

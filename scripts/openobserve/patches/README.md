@@ -9,7 +9,7 @@ fresh upstream sync reproduces the fork exactly.
 **Anything that is not a string rename and is not listed in `keep-ours.txt` must be in a
 patch here, or the next sync silently deletes it.** That is the whole contract.
 
-## 0001-openobserve-intake-paths.patch (89 files)
+## 0001-openobserve-intake-paths.patch (90 files)
 
 The filename is historical: this patch started as the intake-path change and has since
 grown to carry the fork's entire functional delta. Treat it as "everything the codemod
