@@ -1,30 +1,35 @@
-diff --git b/CHANGELOG.md a/CHANGELOG.md
-new file mode 100644
-index 00000000..ecb90fb6
---- /dev/null
-+++ a/CHANGELOG.md
-@@ -0,0 +1,13 @@
-+# Changelog
-+
-+## 0.2.0
-+
-+- Pins the OpenObserve native SDKs to 0.2.1 on iOS (podspecs) and Android (`build.gradle`); 0.1.x pinned 0.1.0.
-+  The 0.2 natives rename Objective-C names and Android provider authorities and storage directories, so a
-+  minor bump keeps `@openobserve/mobile-react-native` and its satellites in lockstep.
-+- iOS: CocoaPods Trunk is read-only, so the 0.2.x iOS pods are served from the `0.2.1` git tag of
-+  `openobserve-sdk-ios`. Add the Podfile helper shipped in `@openobserve/mobile-react-native`:
-+  `require_relative '../node_modules/@openobserve/mobile-react-native/openobserve_pods'` and
-+  `use_openobserve_native_pods` inside the app target. Without it `pod install` fails to resolve
-+  `OpenObserveCore (= 0.2.1)`. Android needs no change.
-+- Inter-package ranges on `@openobserve/mobile-react-native` move to `^0.2.0` (`workspace:0.2.0` for code-push).
 diff --git b/MIGRATION.md a/MIGRATION.md
-index 2926b919..9709093d 100644
+index 2926b919..46148beb 100644
 --- b/MIGRATION.md
 +++ a/MIGRATION.md
-@@ -2,6 +2,50 @@
+@@ -2,6 +2,74 @@
  
  This document outlines breaking changes and migration steps between major versions of the project.
  
++## Migration from 0.1.x to 0.2.0
++
++**iOS apps must change their Podfile.** CocoaPods Trunk is read-only, so the 0.2.x iOS pods
++exist only as the `0.2.1` git tag of `openobserve-sdk-ios`. Add the helper shipped in
++`@openobserve/mobile-react-native` inside the app target (see `packages/core/README.md`):
++
++```ruby
++require_relative '../node_modules/@openobserve/mobile-react-native/openobserve_pods'
++
++target 'YourApp' do
++  use_openobserve_native_pods
++end
++```
++
++Without it `pod install` fails to resolve `OpenObserveCore (= 0.2.1)`. Android needs no change.
++
++Notes:
++
++- 0.1.x pinned native SDK 0.1.0; 0.2.0 pins 0.2.1 on both platforms. The 0.2 natives rename
++  Objective-C names, Android ContentProvider authorities and the storage directory, so batches
++  an app had not uploaded before the upgrade are not sent.
++- Upgrade all `@openobserve/mobile-*` packages together; their ranges on
++  `@openobserve/mobile-react-native` move to `^0.2.0`.
++
 +## Migration from 0.1.0 to 0.1.1
 +
 +**This release renames every exported `Oo*` symbol to `O2*`.** The `Oo` prefix
@@ -90,10 +95,10 @@ index b5665caa..177685ce 100644
  | 3.5.1 | 3.11.0 | 3.10.0 |
 diff --git b/RELEASING.md a/RELEASING.md
 new file mode 100644
-index 00000000..c59563d9
+index 00000000..96f461ac
 --- /dev/null
 +++ a/RELEASING.md
-@@ -0,0 +1,247 @@
+@@ -0,0 +1,242 @@
 +# Releasing `@openobserve/mobile-*` to npm
 +
 +There is **no release script yet** — every step below is manual. Follow it in order.
@@ -121,7 +126,7 @@ index 00000000..c59563d9
 +
 +```bash
 +# Android — pom AND aar must both return 200
-+V=0.1.0-alpha4
++V=0.2.1
 +for m in core internal rum logs trace webview ndk flags session-replay; do
 +  for ext in pom aar; do
 +    curl -s -o /dev/null -w "%{http_code} o2-sdk-android-$m.$ext\n" \
@@ -129,19 +134,13 @@ index 00000000..c59563d9
 +  done
 +done
 +
-+# iOS — all 10 pods
-+for p in OpenObserveInternal OpenObserveCore OpenObserveLogs OpenObserveTrace OpenObserveRUM \
-+         OpenObserveCrashReporting OpenObserveSessionReplay OpenObserveWebViewTracking \
-+         OpenObserveFlags OpenObserveProfiling; do
-+  curl -s "https://trunk.cocoapods.org/api/v1/pods/$p" | grep -q '"name":"0.1.0-alpha.4"' \
-+    && echo "OK   $p" || echo "MISSING $p"
-+  sleep 0.4
-+done
++# iOS — CocoaPods Trunk is read-only, the pods are served from a git tag (see §4)
++git ls-remote --tags https://github.com/openobserve/openobserve-sdk-ios.git 0.2.1
 +```
 +
-+`pod trunk push` prints `🎉 Congrats` **once per pod, not once per run**, and its exit code
-+has been observed as success on a partial publish. Trust the API query above, never the
-+publish log.
++For the 0.1.x pods that did go to Trunk, `pod trunk push` printed `🎉 Congrats` **once per
++pod, not once per run**, and its exit code succeeded on a partial publish. Trust a registry
++query, never a publish log.
 +
 +---
 +
@@ -202,6 +201,7 @@ index 00000000..c59563d9
 +
 +- **`peerDependencies`: `">=0.1.0-alpha.3"`** (6 packages). A compatibility *floor*, not the
 +  current version. Raising it needlessly breaks consumers. It reads oddly but is correct.
++  Exception: `react-native-webview` pins native pods and artifacts, so its floor moves with the native pin (`>=0.2.0`).
 +- **Native pins** — `packages/*/android/build.gradle` (`ai.openobserve:o2-sdk-android-*`)
 +  and `packages/*/*.podspec` (`OpenObserve*`). These track the native SDK releases on their
 +  own cadence; bump them only when pinning a new native release (§4).
@@ -366,6 +366,29 @@ index 3c3ad521..a0445a42 100644
  ### `Undefined symbols: Swift`
  
  Original issue: https://github.com/openobserve/openobserve-react-native-rum/issues/41
+diff --git b/benchmarks/ios/Podfile a/benchmarks/ios/Podfile
+index cd305803..26203f4a 100644
+--- b/benchmarks/ios/Podfile
++++ a/benchmarks/ios/Podfile
+@@ -7,6 +7,9 @@ require Pod::Executable.execute_command('node', ['-p',
+     {paths: [process.argv[1]]},
+   )', __dir__]).strip
+ 
++# CocoaPods Trunk is read-only: declare the OpenObserve iOS pods from their git tag
++require_relative '../../packages/core/openobserve_pods'
++
+ platform :ios, min_ios_version_supported
+ prepare_react_native_project!
+ 
+@@ -17,6 +20,8 @@ if linkage != nil
+ end
+ 
+ target 'BenchmarkRunner' do
++  use_openobserve_native_pods(session_replay: true)
++
+   config = use_native_modules!
+ 
+   use_react_native!(
 diff --git b/example-new-architecture/ios/Podfile a/example-new-architecture/ios/Podfile
 index b2e51a94..48ef7f54 100644
 --- b/example-new-architecture/ios/Podfile
@@ -1582,16 +1605,15 @@ index f1a14d23..2bfefab1 100644
  1. In the [OpenObserve app][1], select **UX Monitoring > RUM Applications > New Application**.
 diff --git b/packages/core/__tests__/ruby/openobserve_pods_test.rb a/packages/core/__tests__/ruby/openobserve_pods_test.rb
 new file mode 100644
-index 00000000..de77964b
+index 00000000..febc965d
 --- /dev/null
 +++ a/packages/core/__tests__/ruby/openobserve_pods_test.rb
 @@ -0,0 +1,136 @@
 +# Unless otherwise stated in the LICENSE file, this file is licensed under the Apache License,
 +# Version 2.0. Copyright 2026-Present OpenObserve, Inc.
 +
-+# Run: ruby packages/core/__tests__/ruby/openobserve_pods_test.rb
-+# Add OPENOBSERVE_POD_RESOLUTION=1 (needs network + CocoaPods) to run `pod install` against the
-+# real git tag; OPENOBSERVE_POD_VERSION picks the tag (default: the helper's NATIVE_IOS_VERSION).
++# OPENOBSERVE_POD_RESOLUTION=1 adds a real `pod install` (network + CocoaPods) against the git tag
++# OPENOBSERVE_POD_VERSION (default: the helper's NATIVE_IOS_VERSION).
 +require 'fileutils'
 +require 'minitest/autorun'
 +require 'open3'
@@ -1680,6 +1702,7 @@ index 00000000..de77964b
 +      out, status = pod_install(dir)
 +      assert status.success?, out
 +      installed = out.scan(/Installing (OpenObserve\w+) \(#{Regexp.escape(version)}\)/).flatten.sort
++      installed.reject! { |name| name.start_with?('OpenObserveSDKReactNative') } # same version string as the package
 +      assert_equal OpenObserveNativePods.pod_names(session_replay: true).sort, installed, out
 +    end
 +  end
@@ -1947,10 +1970,10 @@ index 4bf34edd..b4b56e06 100644
                                          "TRACECONTEXT"
 diff --git b/packages/core/openobserve_pods.rb a/packages/core/openobserve_pods.rb
 new file mode 100644
-index 00000000..30aa2bce
+index 00000000..c756466a
 --- /dev/null
 +++ a/packages/core/openobserve_pods.rb
-@@ -0,0 +1,71 @@
+@@ -0,0 +1,66 @@
 +# Unless otherwise stated in the LICENSE file, this file is licensed under the Apache License,
 +# Version 2.0. Copyright 2026-Present OpenObserve, Inc.
 +
@@ -2008,13 +2031,8 @@ index 00000000..30aa2bce
 +  end
 +end
 +
-+# Call once inside the app target of the Podfile, after use_react_native!:
-+#
-+#   require_relative '../node_modules/@openobserve/mobile-react-native/openobserve_pods'
-+#   use_openobserve_native_pods
-+#
-+# session_replay: nil detects @openobserve/mobile-react-native-session-replay; true/false forces it.
-+# webview_tracking: false is for tvOS targets (OpenObserveWebViewTracking is iOS only).
++# session_replay: nil detects the sibling session-replay package; true/false forces it.
++# webview_tracking: false is for tvOS targets, where OpenObserveWebViewTracking does not exist.
 +def use_openobserve_native_pods(version: OpenObserveNativePods::NATIVE_IOS_VERSION,
 +                                session_replay: nil, webview_tracking: true)
 +  $openobserve_native_pods_declared = true
@@ -5022,7 +5040,7 @@ index f23344bc..e1b921fa 100644
  include ':react-native-webview'
  project(':react-native-webview').projectDir = new File(rootProject.projectDir, '../../../node_modules/react-native-webview/android')
 diff --git b/packages/react-native-webview/package.json a/packages/react-native-webview/package.json
-index a0837882..75bfe883 100644
+index a0837882..1459828b 100644
 --- b/packages/react-native-webview/package.json
 +++ a/packages/react-native-webview/package.json
 @@ -1,16 +1,16 @@
@@ -5050,7 +5068,7 @@ index a0837882..75bfe883 100644
      },
      "peerDependencies": {
 -        "@openobserve/mobile-react-native": ">=0.1.0-alpha.3",
-+        "@openobserve/mobile-react-native": ">=0.1.1",
++        "@openobserve/mobile-react-native": ">=0.2.0",
          "react": ">=16.13.1",
          "react-native": ">=0.63.4 <1.0",
          "react-native-webview": ">=11.0.0"
@@ -5850,7 +5868,7 @@ index 578f2659..afb44ec4 100755
  # Update NATIVE_SDK_VERSIONS.md
  ./update-native-sdk-versions.sh
 diff --git b/yarn.lock a/yarn.lock
-index de7a4bb7..dd8c103c 100644
+index de7a4bb7..b06e1f53 100644
 --- b/yarn.lock
 +++ a/yarn.lock
 @@ -2729,169 +2729,6 @@ __metadata:
@@ -6172,7 +6190,7 @@ index de7a4bb7..dd8c103c 100644
 +    react-native-builder-bob: 0.26.0
 +    react-native-webview: ^13.12.2
 +  peerDependencies:
-+    "@openobserve/mobile-react-native": ">=0.1.1"
++    "@openobserve/mobile-react-native": ">=0.2.0"
 +    react: ">=16.13.1"
 +    react-native: ">=0.63.4 <1.0"
 +    react-native-webview: ">=11.0.0"
